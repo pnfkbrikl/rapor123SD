@@ -539,14 +539,14 @@
     // =========================================================================
     // KONFIGURASI UTAMA (URL WEB APP GAS /exec TERHUBUNG LANGSUNG)
     // =========================================================================
-    const DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxKeNg93mEZ2sydOe8cqfmFLzHV1Q62sw_FXI3NLXTqJBF6Cc0KfWTuAyOVAi8MlG8/exec';
+    const DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxcA3Sb5Q3PbvEOqNKsgSRosAl2Hky7vT15-k8USwU220A7-9na0bx1ODJutRylH66FGg/exec';
     const DEFAULT_DRIVE_URL   = 'https://drive.google.com/drive/folders/1YsXpAf0oxxVPkwruPqBCSh2nmPL0g9Gn?usp=sharing';
 
     const STORE_URL_KEY   = 'rapor_123sd_gas_url';
     const STORE_TOKEN_KEY = 'rapor_123sd_gas_token';
     const STORE_CACHE_KEY = 'rapor_123sd_preview_cache_v1';
 
-    let gasUrl   = localStorage.getItem(STORE_URL_KEY) || DEFAULT_GAS_API_URL;
+    let gasUrl   = DEFAULT_GAS_API_URL || localStorage.getItem(STORE_URL_KEY) || '';
     let gasToken = localStorage.getItem(STORE_TOKEN_KEY) || '';
     let activeTab = 'Wali_Kelas';
     const rowTimers = {};
