@@ -520,11 +520,6 @@
     <section class="main-card">
       <div class="tabs-bar">
         <div class="tabs-group" id="tabMenu"></div>
-        <div class="tab-util">
-          <button type="button" class="tab-btn util" id="btnTabSettings" onclick="switchTab('Settings')">
-            Koneksi GAS
-          </button>
-        </div>
       </div>
       <div class="card-body" id="cardBody">
         <p style="text-align:center; padding:32px; color:#64748b;">Memuat data...</p>
@@ -542,9 +537,9 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI UTAMA (TEMPEL URL WEB APP GAS /exec ANDA DI SINI)
+    // KONFIGURASI UTAMA (URL WEB APP GAS /exec TERHUBUNG LANGSUNG)
     // =========================================================================
-    const DEFAULT_GAS_API_URL = ''; // Contoh: 'https://script.google.com/macros/s/AKfycb.../exec'
+    const DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxKeNg93mEZ2sydOe8cqfmFLzHV1Q62sw_FXI3NLXTqJBF6Cc0KfWTuAyOVAi8MlG8/exec';
     const DEFAULT_DRIVE_URL   = 'https://drive.google.com/drive/folders/1YsXpAf0oxxVPkwruPqBCSh2nmPL0g9Gn?usp=sharing';
 
     const STORE_URL_KEY   = 'rapor_123sd_gas_url';
@@ -656,7 +651,7 @@
       }
       const cached = localStorage.getItem(STORE_CACHE_KEY);
       applyInitialData(cached ? JSON.parse(cached) : createPreviewData());
-      if (!gasUrl) setMsg('Mode pratinjau lokal. Isi URL Web App GAS di tab Koneksi GAS.');
+      if (!gasUrl) setMsg('Mode pratinjau lokal. Isi DEFAULT_GAS_API_URL pada file index.html untuk menghubungkan Google Sheets.');
     }
 
     function getStudents() {
@@ -744,8 +739,6 @@
         const done = (p.total > 0 && p.pct === 100) ? '<span class="check-dot">✓</span>' : '';
         return `<button type="button" class="tab-btn ${t === activeTab ? 'active' : ''}" onclick="switchTab('${t}')">${esc(labelOf(t))} ${done}</button>`;
       }).join('');
-
-      document.getElementById('btnTabSettings').className = 'tab-btn util' + (activeTab === 'Settings' ? ' active' : '');
     }
 
     function switchTab(t) {
@@ -918,7 +911,7 @@
       const tkb = document.getElementById('selectTkb').value;
       const total = getStudents().length;
       if (!gasUrl) {
-        showModal(`<h3>Mode Pratinjau</h3><p style="font-size:13px;color:#475569;">Silakan hubungkan URL Web App GAS di tab <b>Koneksi GAS</b> untuk membuat file Google Docs asli.</p><button class="btn btn-outline" onclick="closeModal()">Tutup</button>`);
+        showModal(`<h3>Mode Pratinjau</h3><p style="font-size:13px;color:#475569;">Silakan isi <b>DEFAULT_GAS_API_URL</b> pada kode <code>index.html</code> untuk membuat file Google Docs asli.</p><button class="btn btn-outline" onclick="closeModal()">Tutup</button>`);
         return;
       }
       showModal(`<div class="spinner"></div><h3 style="margin:0 0 6px;">Sedang Membuat Rapor...</h3><p style="font-size:13px;color:#475569;">Mohon tunggu, memproses ${targetNama ? esc(targetNama) : total + ' siswa di ' + esc(tkb)}. Jangan tutup halaman ini.</p>`);
